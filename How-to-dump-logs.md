@@ -4,6 +4,8 @@
 3. Set `Logging level` to all.
 4. Click OK and restart subsync.
 
+![dump-logs2](https://user-images.githubusercontent.com/1812478/74610103-6714a200-50f0-11ea-876e-7e363af81526.png)
+
 Now everything you do will be logged to file selected in step 2.
 
 Don't forget to disable logging after your done or the file will grow every time you use subsync.
