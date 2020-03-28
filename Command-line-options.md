@@ -1,4 +1,4 @@
-Options available in version 0.14 or newer.
+Options available in version 0.15 or newer.
 
 Usage: `subsync [GLOBAL OPTIONS] [COMMAND] [COMMAND OPTIONS]`
 
