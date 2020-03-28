@@ -1,4 +1,4 @@
-Options available in version 0.10 or newer.
+Options available in version 0.14 or newer.
 
 Usage: `subsync [GLOBAL OPTIONS] [COMMAND] [COMMAND OPTIONS]`
 
@@ -24,17 +24,22 @@ Usage: `subsync [GLOBAL OPTIONS] sync [OPTIONS]`
 
 Where `[OPTIONS]` are:
 * `--sub PATH`, `--sub-file PATH` / `--ref PATH`, `--ref-file PATH` - path to sub/ref file;
-* `--sub-stream ID` / `--ref-stream ID` - stream number (optional);
+* `--sub-stream NO` / `--ref-stream NO` - stream number (optional);
+* `--sub-stream-by-lang LANG` / `--ref-stream-by-lang LANG` - select stream by 3-letter language code (optional);
+* `--ref-stream-by-type TYPE` - select stream by language (optional);
 * `--sub-lang LANG` / `--ref-lang LANG` - language 3-letter code defined by ISO 639-3 (optional);
 * `--sub-enc ENC` / `--ref-enc ENC`  - character encoding (optional);
 * `--sub-fps FPS` / `--ref-fps FPS`- framerate (optional);
-* `--ref-channels CHANNELS` - ref audio channels to listen to (optional).
+* `--ref-channels CHANNELS` - ref audio channels to listen to (optional). Could be specified as comma separated [channel codes](#audio-channel-codes), `auto` or `all` (default).
+
+Options `--ref-stream-by-lang` and `--ref-stream-by-type` could be combined together.
 
 In headless mode output must be specified:
 * `--out OUT`, `--out-file OUT` - output file path;
 * `--out-fps FPS` - framerate (for fps-based subtitles);
 * `--out-enc ENC` - output character encoding (optional);
-* `--effort EFFORT` - how hard to try, between 0.0 and 1.0 (optional).
+* `--effort EFFORT` - how hard to try, between 0.0 and 1.0 (optional);
+* `--overwrite` - overwrite existing files.
 
 If stream is not specified, first subtitle/audio stream will be selected automatically (subtitles are preferred, also for ref).
 
@@ -88,9 +93,42 @@ Allows to fine-tune synchronization process.
 * `--min-points-no NO` - minimum synchronization points no;
 * `--min-word-prob PROB` - minimum speech recognition score (0.0 - 1.0);
 * `--min-word-len LEN` - minimum number of letters for word to be used in synchronization;
-* `--min-correlation MINCORRELATION` - minimum correlation (0.0 - 1.0);
-* `--min-words-sim SIM` minimum words similarity for synchronization point (0.0 - 1.0).
+* `--min-correlation CORRELATION` - minimum correlation (0.0 - 1.0);
+* `--min-words-sim SIM` - minimum words similarity for synchronization point (0.0 - 1.0);
+* `--out-time-offset OFFSET` - fix output subtitle timestamps by given offset, in seconds.
 
 ## Debug options
 * `--loglevel LEVEL` - set logging level;
-* `--logfile PATH` - dump logs to file.
+* `--logfile PATH` - dump logs to file;
+* `--dump-words SRC[:PATH]` - dump words to file, or to standard output if there is no `PATH`, `SRC` is one of: sub, subPipe, subRaw, ref, refPipe, refRaw.
+
+## Audio channel codes
+To be used with `--ref-channels` switch.
+
+NAME | DESCRIPTION
+-----|-----------------
+FL   | front left
+FR   | front right
+FC   | front center
+LFE  | low frequency
+BL   | back left
+BR   | back right
+FLC  | front left-of-center
+FRC  | front right-of-center
+BC   | back center
+SL   | side left
+SR   | side right
+TC   | top center
+TFL  | top front left
+TFC  | top front center
+TFR  | top front right
+TBL  | top back left
+TBC  | top back center
+TBR  | top back right
+DL   | downmix left
+DR   | downmix right
+WL   | wide left
+WR   | wide right
+SDL  | surround direct left
+SDR  | surround direct right
+LFE2 | low frequency 2
