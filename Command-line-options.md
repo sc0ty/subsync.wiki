@@ -26,7 +26,7 @@ Where `[OPTIONS]` are:
 * `--sub PATH`, `--sub-file PATH` / `--ref PATH`, `--ref-file PATH` - path to sub/ref file;
 * `--sub-stream NO` / `--ref-stream NO` - stream number (optional);
 * `--sub-stream-by-lang LANG` / `--ref-stream-by-lang LANG` - select stream by 3-letter language code (optional);
-* `--ref-stream-by-type TYPE` - select stream by language (optional);
+* `--ref-stream-by-type TYPE` - select stream by type (`sub` or `audio`);
 * `--sub-lang LANG` / `--ref-lang LANG` - language 3-letter code defined by ISO 639-3 (optional);
 * `--sub-enc ENC` / `--ref-enc ENC`  - character encoding (optional);
 * `--sub-fps FPS` / `--ref-fps FPS`- framerate (optional);
