@@ -85,6 +85,8 @@ In this mode, no GUI is shown. It could be used in scripts or in command-line on
 * `--cli` - enable headless mode;
 * `--verbose LEVEL` - verbosity level (0 - 3), with higher number will print more data.
 
+Under Windows use `subsync-cmd.exe` executable to see the command output.
+
 ## Synchronization configuration options
 Allows to fine-tune synchronization process.
 * `--window-size WINDOW_SIZE` - maximum correction (in seconds);
