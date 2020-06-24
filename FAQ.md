@@ -9,12 +9,12 @@ How bad it is? You could see for yourself: if you enable advanced debug options 
 SubSync is able to discard mismatched words, producing usable results, but it won't generate acceptable transcription.
 
 ### Why it failed to synchronize my subtitles?
-Since SubSync can only fix delay and pace, not all subtitles can be synchronized using its algorithm. It won't work e.g. for director's cut movie and subtitles for theatrical version or video recorded with commercials in the middle with subtitles for content lacking it.
+SubSync can only fix delay and pace, applying single correction to all subtitle lines. Not all subtitles can be synchronized this way. If part of your subtitles needs different delay that the rest, synchronization will fail. It won't work e.g. for director's cut movie and subtitles for theatrical version or video recorded with commercials in the middle with subtitles for content lacking it.
 
 Other typical problems with synchronization could be:
 - languages set incorrectly, or not set at all,
 - mismatch characters encoding,
-- "Max adjustment" not enough to cover biggest difference in subtitles.
+- "max adjustment" not enough to cover biggest difference in subtitles.
 
 Or it could fail simply because your subtitles are too difficult to fix with used algorithm.
 
