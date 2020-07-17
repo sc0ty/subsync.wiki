@@ -15,7 +15,7 @@ Run subsync with following arguments:
 ```
 subsync --loglevel=DEBUG --logfile=/path/to/subsync.log
 ```
-Logs will be saved to `/path/to/subsync.log`.
+Logs will be saved to `/path/to/subsync.log`. `--logfile` argument could be omitted, in that case logs will be printed on terminal.
 
 This method could be used to log both GUI and headless runs.
 
