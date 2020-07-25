@@ -1,29 +1,41 @@
-Options available in version 0.15 or newer.
+Options available in version 0.16 or newer.
 
-Usage: `subsync [GLOBAL OPTIONS] [COMMAND] [COMMAND OPTIONS]`
+<details>
+<summary>Changes since version 0.15</summary>
+In 0.16 command line options processing was refactored. While new options are mainly backward-compatible, there are several differences:
 
-For more information run `subsync --help`, or `subsync [COMMAND] --help`.
+* in headless mode, configuration options that are not specified directly will not get values saved from the app, default values will be used instead;
+* `batch` command was replaced with `--import` switch to import task list and `--batch` switch to open batch processing window (in GUI mode);
+* there are numerous other differences that are not affecting backward-compatibility, read further for details.
 
-SubSync can run in two modes: GUI and headless. GUI mode is default, global option `--cli` could be used to switch to headless (must be specified before any command), see [headless mode options](#headless-mode-options).
+</details>
 
 # Glossary
 Terms used in this file:
 * _sub_ - subtitle file that is synchronized;
 * _ref_ - file used as reference for synchronization, could be video with audio or subtitle stream or standalone audio or subtitle file;
-* _stream_ - single component of multimedia file (audio, video or subtitle);
+* _task_ - synchronization task is a single synchronization process with defined input (*sub* and *ref*) and output;
+* _stream_ - single component of multimedia file (audio, video or subtitle), sometimes called *track*;
 * _GUI_ - Graphic User Interface;
 * _headless_ - command line interface, mode without GUI.
 
-# Commands
-Commands are optional, without any SubSync will show main menu (in GUI mode) or exit immediately (headless).
+# Usage
+Usage: `subsync [OPTIONS]`
 
-## Sync command
-Synchronize single subtitle file.
+For more information run `subsync --help`.
 
-Usage: `subsync [GLOBAL OPTIONS] sync [OPTIONS]`
+**SubSync** can run in two modes: GUI (default) and headless. To run in headless mode, use `--cli` switch or run `subsync-cmd` executable (not available in all platforms).
 
-Where `[OPTIONS]` are:
-* `--sub PATH`, `--sub-file PATH` / `--ref PATH`, `--ref-file PATH` - path to sub/ref file;
+## Specifying synchronization tasks
+One or more tasks could be specified in two ways: directly from command line, using `sync` command, or using *yaml* file, with `--import` switch.
+
+### Sync command
+Specify single synchronization task. Several tasks could be specified in single `subsync` invocation.
+
+Usage: `subsync [OPTIONS] sync [TASK OPTIONS] sync [TASK2 OPTIONS] ...`
+
+Where `[TASK OPTIONS]` are:
+* `--sub PATH`, `--sub-file PATH` / `--ref PATH`, `--ref-file PATH` - path to *sub*/*ref* file;
 * `--sub-stream NO` / `--ref-stream NO` - stream number (optional);
 * `--sub-stream-by-lang LANG` / `--ref-stream-by-lang LANG` - select stream by 3-letter language code (optional);
 * `--ref-stream-by-type TYPE` - select stream by type (`sub` or `audio`);
@@ -31,27 +43,23 @@ Where `[OPTIONS]` are:
 * `--sub-enc ENC` / `--ref-enc ENC`  - character encoding (optional);
 * `--sub-fps FPS` / `--ref-fps FPS`- framerate (optional);
 * `--ref-channels CHANNELS` - ref audio channels to listen to (optional). Could be specified as comma separated [channel codes](#audio-channel-codes), `auto` or `all` (default).
+* `--out OUT`, `--out-file OUT` - output file path (optional in GUI, required in headless);
+* `--out-fps FPS` - output framerate (for fps-based subtitles);
+* `--out-enc ENC` - output character encoding (optional).
 
 Options `--ref-stream-by-lang` and `--ref-stream-by-type` could be combined together.
 
-In headless mode output must be specified:
-* `--out OUT`, `--out-file OUT` - output file path;
-* `--out-fps FPS` - framerate (for fps-based subtitles);
-* `--out-enc ENC` - output character encoding (optional);
-* `--effort EFFORT` - how hard to try, between 0.0 and 1.0 (optional);
-* `--overwrite` - overwrite existing files.
+In headless mode output must be specified, in GUI it is ignored.
 
-If stream is not specified, first subtitle/audio stream will be selected automatically (subtitles are preferred, also for ref).
+If stream is not specified, first subtitle/audio stream will be selected automatically (subtitles are preferred over audio, also for *ref*).
 
-Language must be known only for audio ref stream. If not specified explicitly, it will be read from file metadata (if available). It should be also known if sub is of different language than ref, allowing SubSync to use appropriate dictionary. Language information also improves character encoding detection.
+Language must be known only for audio *ref* stream. If not specified explicitly, it will be read from file metadata (if available). It should be also known if *sub* is of different language than *ref*, allowing **SubSync** to use appropriate dictionary. Language information also improves character encoding detection.
 
-## Batch command
-Synchronize multiple files.
+### Specifying tasks with *yaml* file
+List of tasks could be loaded from *yaml* file using `--import [PATH]` switch. This could be manually written description or exported from **SubSync** batch processing window. *Yaml* file contains list of objects with *sub*, *ref* and *out* entries corresponding to [sync command](#sync-command) options.
 
-Usage: `subsync [GLOBAL OPTIONS] batch [PATH] [OPTIONS]`
-
-PATH points to yaml file with tasks description, e.g.:
-```
+Example *yaml* description:
+```yaml
 - sub:
     path: '/path/to/sub1.srt'
     stream: 1
@@ -72,25 +80,28 @@ PATH points to yaml file with tasks description, e.g.:
   out:
     path: '/path/to/out2.srt'
 ```
-See description for [sync command](#sync-command) for sub, ref and out parameters documentation.
 
-Options are:
-* `--effort EFFORT` - how hard to try, between 0.0 and 1.0 (optional).
+## General options
+* `-h`, `--help` - display help text and exit;
+* `-v`, `--version` - display version information and exit.
 
-# Global options
-Global options must be specified before any command.
-
-## Headless mode options
+## Headless options
 In this mode, no GUI is shown. It could be used in scripts or in command-line only environment.
-* `--cli` - enable headless mode;
-* `--verbose LEVEL` - verbosity level (0 - 3), with higher number will print more data.
+* `-c`, `--cli` - enable headless mode;
+* `--verbose LEVEL` - verbosity level (0 - 3), with higher number will print more data;
+* `--offline` - don't attempt to contact remote server to get missing assets.
 
 Under Windows use `subsync-cmd.exe` executable to see the command output.
 
-## Synchronization configuration options
-Allows to fine-tune synchronization process.
+## GUI options
+* `--batch` - open batch processing window.
+
+## Synchronization options
+Allows to fine-tune synchronization process. In *headless* mode omitted options will have its default values, in *GUI* mode values set in settings window will be used.
+* `--effort EFFORT` - how hard to try (0.0 - 1.0);
+* `--overwrite` - overwrite existing files;
+* `-j NO`, `--jobs NO` - number of concurrent synchronization threads;
 * `--window-size WINDOW_SIZE` - maximum correction (in seconds);
-* `--jobs JOBS` - number of synchronization concurrent jobs, 0 for auto;
 * `--max-point-dist DIST` - maximum acceptable synchronization error (in seconds);
 * `--min-points-no NO` - minimum synchronization points no;
 * `--min-word-prob PROB` - minimum speech recognition score (0.0 - 1.0);
@@ -100,9 +111,9 @@ Allows to fine-tune synchronization process.
 * `--out-time-offset OFFSET` - fix output subtitle timestamps by given offset, in seconds.
 
 ## Debug options
-* `--loglevel LEVEL` - set logging level;
+* `--loglevel LEVEL` - set logging level, one of `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`;
 * `--logfile PATH` - dump logs to file;
-* `--dump-words SRC[:PATH]` - dump words to file, or to standard output if there is no `PATH`, `SRC` is one of: sub, subPipe, subRaw, ref, refPipe, refRaw.
+* `--dump-words SRC[:PATH]` - dump words to file, or to standard output if there is no `PATH`, `SRC` is one of: `sub`, `subPipe`, `subRaw`, `ref`, `refPipe`, `refRaw`.
 
 ## Audio channel codes
 To be used with `--ref-channels` switch.
@@ -134,3 +145,6 @@ WR   | wide right
 SDL  | surround direct left
 SDR  | surround direct right
 LFE2 | low frequency 2
+
+# Exit status
+In headless mode **SubSync** returns `0` if all synchronization tasks succeeded, `2` if synchronization of at least one task failed and other values if error occurred (other than synchronization error).
